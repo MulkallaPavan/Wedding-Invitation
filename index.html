@@ -91,7 +91,7 @@
     /* HERO */
     .hero {
       min-height: 100vh;
-      min-height: 100svh;       /* modern mobile-safe height */
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -330,7 +330,6 @@
 
     /* ============================================================
        RESPONSIVE: phone screens get a PORTRAIT, FACE-AWARE CROP
-       so both the bride and groom stay in the frame.
        ============================================================ */
     @media (max-width: 768px) {
       .splash {
@@ -354,7 +353,6 @@
       .time-box p { font-size: 0.72rem; }
     }
 
-    /* Very small phones */
     @media (max-width: 380px) {
       .splash h1 { font-size: 2.2rem; }
       .hero h1   { font-size: 1.9rem; }
@@ -362,7 +360,6 @@
       .time-box h3 { font-size: 1.2rem; }
     }
 
-    /* Wide desktop screens: nice wide crop */
     @media (min-width: 1200px) {
       .hero {
         background-image:
@@ -375,7 +372,7 @@
 </head>
 <body class="locked">
 
-<!-- ===== SPLASH: first tap starts the music WITH sound ===== -->
+<!-- ===== SPLASH ===== -->
 <div class="splash" id="splash">
   <h1>Naveen &amp; Rashmitha</h1>
   <p>Are getting married</p>
@@ -461,23 +458,9 @@
   </div>
 </div>
 
-<!-- GALLERY (commented out)
-<div class="section">
-  <div class="card">
-    <h2>Gallery</h2>
-    <div class="gallery">
-      <img src="https://images.unsplash.com/photo-1529636798458-92182e662485">
-      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
-      <img src="https://images.unsplash.com/photo-1519741497674-611481863552">
-      <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf">
-    </div>
-  </div>
-</div>
--->
-
 <footer>With Love ❤️ By Shane Samuel, Siona, Aadhyan, Tillu, Deborah, Laddu</footer>
 
-<!-- 🎵 BACKGROUND MUSIC (local MP3, loops forever) -->
+<!-- 🎵 BACKGROUND MUSIC (starts at 00:00:10, loops) -->
 <audio id="bgMusic" src="Kalyaname-Vaibhogame-Parinayame.mp3" loop preload="auto" playsinline></audio>
 
 <div class="sound-hint" id="soundHint">🔔 Tap anywhere for sound</div>
@@ -527,7 +510,7 @@
     const petal = document.createElement('div');
     petal.classList.add('petal');
 
-    petal.innerHTML = Math.random() > 0.5 ? '❤️' : '✨';
+    petal.innerHTML = Math.random() > 0.5 ? '💖' : '✨';
     petal.style.left = Math.random() * 100 + 'vw';
     petal.style.animationDuration = (5 + Math.random() * 5) + 's';
     petal.style.animationDelay = (Math.random() * 5) + 's';
@@ -537,14 +520,37 @@
     document.body.appendChild(petal);
   }
 
-  /* ---------- 🎵 BACKGROUND MUSIC ---------- */
-  const bgMusic = document.getElementById('bgMusic');
-  const musicBtn = document.getElementById('musicBtn');
+  /* ==========================================================
+     🎵 BACKGROUND MUSIC
+     - starts at 00:00:10 the FIRST time it plays
+     - then resumes from wherever it was paused
+     - loops forever
+     ========================================================== */
+  const MUSIC_START_SECONDS = 10;   // <-- change this to start elsewhere
+
+  const bgMusic   = document.getElementById('bgMusic');
+  const musicBtn  = document.getElementById('musicBtn');
   const soundHint = document.getElementById('soundHint');
-  const splash = document.getElementById('splash');
+  const splash    = document.getElementById('splash');
 
   bgMusic.volume = 0.7;
-  let mutedFallback = false;
+
+  let mutedFallback   = false;
+  let hasSeekedToStart = false;
+
+  /* Seek to 00:00:10 exactly once, as soon as we know the duration */
+  function seekToMusicStart() {
+    if (hasSeekedToStart) return;
+    if (!isFinite(bgMusic.duration) || bgMusic.duration <= MUSIC_START_SECONDS) return;
+
+    try {
+      bgMusic.currentTime = MUSIC_START_SECONDS;
+      hasSeekedToStart = true;
+    } catch (e) { /* ignore */ }
+  }
+
+  // Fires when duration becomes known (preload="auto" makes this fast)
+  bgMusic.addEventListener('loadedmetadata', seekToMusicStart);
 
   function updateMusicBtn() {
     if (bgMusic.paused) {
@@ -562,31 +568,54 @@
   function showHint() { soundHint.classList.add('show'); }
   function hideHint() { soundHint.classList.remove('show'); }
 
-  function startExperience() {
+  /* Start playback WITH sound, from 00:00:10 */
+  function playWithSound() {
+    seekToMusicStart();
     bgMusic.muted = false;
     bgMusic.volume = 0.7;
-    mutedFallback = false;
 
     const p = bgMusic.play();
 
-    document.body.classList.remove('locked');
-    splash.classList.add('hidden');
-    setTimeout(() => { if (splash && splash.parentNode) splash.remove(); }, 1000);
-
     if (p && p.then) {
-      p.then(() => { hideHint(); updateMusicBtn(); })
-       .catch(() => {
-         bgMusic.muted = true;
-         mutedFallback = true;
-         bgMusic.play().catch(() => {});
-         showHint();
-         updateMusicBtn();
-       });
+      p.then(() => {
+        hideHint();
+        updateMusicBtn();
+      }).catch(() => {
+        /* Browser refused unmuted autoplay -> start muted instead */
+        bgMusic.muted = true;
+        mutedFallback = true;
+        bgMusic.play().catch(() => {});
+        showHint();
+        updateMusicBtn();
+      });
     } else {
       updateMusicBtn();
     }
   }
 
+  /* Called by "💌 Open Invitation" (a real user gesture) */
+  function startExperience() {
+    // Reveal the invitation
+    document.body.classList.remove('locked');
+    splash.classList.add('hidden');
+    setTimeout(() => { if (splash && splash.parentNode) splash.remove(); }, 1000);
+
+    // Wait until the MP3 duration is known so we can jump to 00:00:10
+    if (bgMusic.readyState >= 1) {      // HAVE_METADATA
+      playWithSound();
+    } else {
+      let started = false;
+      const go = () => {
+        if (started) return;
+        started = true;
+        playWithSound();
+      };
+      bgMusic.addEventListener('loadedmetadata', go, { once: true });
+      setTimeout(go, 1500);             // safety net if metadata stalls
+    }
+  }
+
+  /* If the browser forced a muted start, unmute on the first gesture */
   const gestureEvents = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
 
   function onFirstGesture() {
@@ -614,6 +643,7 @@
 
   addGestureListeners();
 
+  /* Floating 🎵 button — play / pause / unmute (never re-seeks to 10s) */
   function toggleMusic() {
     if (bgMusic.paused) {
       bgMusic.muted = false;
