@@ -17,6 +17,73 @@
       overflow-x: hidden;
     }
 
+    body.locked { overflow: hidden; }
+
+    /* ===== SPLASH / OPEN INVITATION ===== */
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 20000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+      background:
+        linear-gradient(rgba(0,0,0,0.35), rgba(129,1,65,0.75)),
+        url('https://images.unsplash.com/photo-1519741497674-611481863552') center/cover no-repeat;
+      color: #fff;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .splash.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 8vw, 4.5rem);
+      line-height: 1.15;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.35);
+    }
+
+    .splash p {
+      margin-top: 12px;
+      font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.95;
+    }
+
+    .open-btn {
+      margin-top: 38px;
+      padding: 15px 38px;
+      border: 0;
+      border-radius: 40px;
+      background: #fff;
+      color: #810141;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    .open-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 38px rgba(0,0,0,0.4);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.04); }
+    }
+
     /* HERO */
     .hero {
       height: 100vh;
@@ -203,7 +270,7 @@
 
     .music-btn:hover { transform: scale(1.08); }
 
-    /* "Tap for sound" hint (only shown while muted autoplay is active) */
+    /* "Tap for sound" hint */
     .sound-hint {
       position: fixed;
       bottom: 84px;
@@ -254,7 +321,14 @@
     }
   </style>
 </head>
-<body>
+<body class="locked">
+
+<!-- ===== SPLASH: first tap starts the music WITH sound ===== -->
+<div class="splash" id="splash">
+  <h1>Naveen &amp; Rashmitha</h1>
+  <p>Are getting married</p>
+  <button class="open-btn" id="openBtn" onclick="startExperience()">💌 Open Invitation</button>
+</div>
 
 <!-- HERO ❤️-->
 <div class="hero">
@@ -354,9 +428,7 @@
 <!-- 🎵 BACKGROUND MUSIC (local MP3, loops forever) -->
 <audio id="bgMusic" src="Kalyaname-Vaibhogame-Parinayame.mp3" loop preload="auto" playsinline></audio>
 
-<!-- Hint shown only when the browser forced a muted start -->
 <div class="sound-hint" id="soundHint">🔔 Tap anywhere for sound</div>
-
 <div class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Play / pause music">🎵</div>
 
 <script>
@@ -413,13 +485,14 @@
     document.body.appendChild(petal);
   }
 
-  /* ---------- 🎵 BACKGROUND MUSIC (auto-start) ---------- */
+  /* ---------- 🎵 BACKGROUND MUSIC ---------- */
   const bgMusic = document.getElementById('bgMusic');
   const musicBtn = document.getElementById('musicBtn');
   const soundHint = document.getElementById('soundHint');
+  const splash = document.getElementById('splash');
 
-  bgMusic.volume = 0.7;          // adjust loudness (0.0 – 1.0)
-  let mutedFallback = false;      // true = playing but silent (browser blocked sound)
+  bgMusic.volume = 0.7;   // adjust loudness (0.0 – 1.0)
+  let mutedFallback = false;
 
   function updateMusicBtn() {
     if (bgMusic.paused) {
@@ -434,45 +507,42 @@
     }
   }
 
-  function showHint()   { soundHint.classList.add('show'); }
-  function hideHint()   { soundHint.classList.remove('show'); }
+  function showHint() { soundHint.classList.add('show'); }
+  function hideHint() { soundHint.classList.remove('show'); }
 
-  /* 1) Try to play WITH sound */
-  function attemptAutoplay() {
+  /* Called when the visitor taps "Open Invitation"
+     → this click IS the user gesture → music starts WITH SOUND */
+  function startExperience() {
     bgMusic.muted = false;
+    bgMusic.volume = 0.7;
+    mutedFallback = false;
 
     const p = bgMusic.play();
 
-    if (!p || !p.then) {           // very old browsers
-      updateMusicBtn();
-      return;
-    }
+    // Hide splash immediately so the page reveals right away
+    document.body.classList.remove('locked');
+    splash.classList.add('hidden');
+    setTimeout(() => { if (splash && splash.parentNode) splash.remove(); }, 1000);
 
-    p.then(() => {
-      /* Success: playing with sound on page load */
-      mutedFallback = false;
-      hideHint();
-      updateMusicBtn();
-    }).catch(() => {
-      /* 2) Blocked — start muted so the song is already running */
-      bgMusic.muted = true;
-      bgMusic.play().then(() => {
-        mutedFallback = true;
-        showHint();
+    if (p && p.then) {
+      p.then(() => {
+        hideHint();
         updateMusicBtn();
       }).catch(() => {
-        /* 3) Even muted autoplay blocked — wait for first interaction */
+        // Extremely rare on a real click — fall back to muted autoplay
+        bgMusic.muted = true;
+        mutedFallback = true;
+        bgMusic.play().catch(() => {});
+        showHint();
         updateMusicBtn();
       });
-    });
+    } else {
+      updateMusicBtn();
+    }
   }
 
-  // Fire immediately (before the button is ever pressed)
-  attemptAutoplay();
-  window.addEventListener('load', () => { if (bgMusic.paused) attemptAutoplay(); });
-
-  /* Unmute automatically on the visitor's first interaction */
-  const gestureEvents = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'click'];
+  /* Unmute automatically if the browser forced a muted start */
+  const gestureEvents = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
 
   function onFirstGesture() {
     if (mutedFallback) {
@@ -482,8 +552,6 @@
       hideHint();
       updateMusicBtn();
       removeGestureListeners();
-    } else if (bgMusic.paused) {
-      attemptAutoplay();
     }
   }
 
@@ -501,7 +569,7 @@
 
   addGestureListeners();
 
-  /* Manual button: play / pause / unmute */
+  /* Floating 🎵 button — manual play / pause / unmute */
   function toggleMusic() {
     if (bgMusic.paused) {
       bgMusic.muted = false;
@@ -518,7 +586,6 @@
     }
   }
 
-  // Keep the icon in sync with the real audio state
   bgMusic.addEventListener('play', updateMusicBtn);
   bgMusic.addEventListener('pause', updateMusicBtn);
 
