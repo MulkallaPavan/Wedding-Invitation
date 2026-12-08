@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Naveen & Rashmitha Wedding</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff5f7;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(rgba(0,0,0,0.3), rgba(255,240,245,0.9)),
+        url('https://images.unsplash.com/photo-1519741497674-611481863552');
+      background-size: cover;
+      background-position: center;
+      color: #810141;
+    }
+
+    .hero h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4rem;
+    }
+
+    .hero h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-top: 10px;
+    }
+
+    /* COUNTDOWN */
+    .countdown {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .time-box {
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      padding: 15px 20px;
+      border-radius: 15px;
+      color: white;
+    }
+
+    .time-box h3 { font-size: 1.8rem; }
+
+    /* SECTION */
+    .section {
+      padding: 40px 20px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+    }
+
+    .section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card {
+      background: linear-gradient(rgba(195, 138, 138, 0.3), rgba(255,240,245,0.9));
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      max-width: 800px;
+      margin: auto;
+      color: #333;
+    }
+
+    .highlight { font-weight: 500; }
+
+    /* COUPLE */
+    .couple-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .person {
+      flex: 1;
+      min-width: 260px;
+      background: rgba(255,255,255,0.4);
+      padding: 25px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      transition: 0.3s;
+    }
+
+    .person:hover { transform: translateY(-5px); }
+
+    .person h3 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 10px;
+    }
+
+    .name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    /* SCHEDULE */
+    .schedule-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .schedule-box {
+      flex: 1;
+      min-width: 180px;
+      background: rgba(255,255,255,0.4);
+      padding: 20px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      transition: 0.3s;
+    }
+
+    .schedule-box:hover { transform: translateY(-5px); }
+
+    .schedule-box h3 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 8px;
+    }
+
+    .schedule-box p {
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    /* GALLERY */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 15px;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    /* BUTTON */
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #b30059;
+      color: white;
+      border-radius: 25px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover { transform: scale(1.05); }
+
+    /* MUSIC BUTTON (floating) */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 10001;
+      background: #b30059;
+      color: white;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(179, 0, 89, 0.45);
+      transition: transform 0.3s;
+      user-select: none;
+    }
+
+    .music-btn:hover { transform: scale(1.08); }
+
+    /* "Tap for sound" hint (only shown while muted autoplay is active) */
+    .sound-hint {
+      position: fixed;
+      bottom: 84px;
+      right: 20px;
+      z-index: 10001;
+      background: rgba(129, 1, 65, 0.92);
+      color: #fff;
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.4s, transform 0.4s;
+      pointer-events: none;
+    }
+
+    .sound-hint.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* PETALS */
+    .petal {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      animation: fall linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(100vh); }
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #777;
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2.6rem; }
+      .hero h2 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO ❤️-->
+<div class="hero">
+  <h1>Naveen  &  Rashmitha</h1>
+  <h2>Are getting married in</h2>
+
+  <div class="countdown">
+    <div class="time-box"><h3 id="days"></h3><p>Days</p></div>
+    <div class="time-box"><h3 id="hours"></h3><p>Hours</p></div>
+    <div class="time-box"><h3 id="minutes"></h3><p>Minutes</p></div>
+    <div class="time-box"><h3 id="seconds"></h3><p>Seconds</p></div>
+  </div>
+</div>
+
+<!-- INVITATION -->
+<div class="section">
+  <div class="card">
+    <h2>Invitation</h2>
+    <p>Together with their families, we invite you to celebrate our wedding.</p>
+  </div>
+</div>
+
+<!-- COUPLE -->
+<div class="section">
+  <div class="card">
+    <h2>The Couple</h2>
+
+    <div class="couple-container">
+      <div class="person">
+        <h3>Groom</h3>
+        <p class="name">Naveen</p>
+        <p>2nd son of</p>
+        <p class="highlight">Mulkalla Vasantha & Narsaiah</p>
+      </div>
+
+      <div class="person">
+        <h3>Bride</h3>
+        <p class="name">Rashmitha</p>
+        <p>Last daughter of</p>
+        <p class="highlight">Nervatla & Banaiah</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SCHEDULE -->
+<div class="section">
+  <div class="card">
+    <h2>Wedding Schedule</h2>
+
+    <div class="schedule-container">
+      <div class="schedule-box">
+        <h3>Date</h3>
+        <p>December 18, 2026</p>
+      </div>
+
+      <div class="schedule-box">
+        <h3>Day</h3>
+        <p>Friday</p>
+      </div>
+
+      <div class="schedule-box">
+        <h3>Time</h3>
+        <p>10:00 AM</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- VENUE -->
+<div class="section">
+  <div class="card">
+    <h2>Venue</h2>
+    <p>Jyothirmaya Church, KK2</p>
+    <a class="btn" href="https://www.google.com/maps/place/Mandamarri+Toll+Plaza/@19.002951,79.4737713,210a,75y,315.61h,90t/data=!3m7!1e1!3m5!1s3htJuEUG_mzaO_j-JpUw9w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D3htJuEUG_mzaO_j-JpUw9w%26yaw%3D315.6106898830913!7i16384!8i8192!4m7!3m6!1s0x3a32b1278ce3be8d:0xbd4b758cec3d8d2f!8m2!3d19.0094321!4d79.4774583!10e5!16s%2Fg%2F11trlt7d3j?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank">View Location</a>
+  </div>
+</div>
+
+<!-- GALLERY (commented out)
+<div class="section">
+  <div class="card">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1529636798458-92182e662485">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee">
+      <img src="https://images.unsplash.com/photo-1519741497674-611481863552">
+      <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf">
+    </div>
+  </div>
+</div>
+-->
+
+<footer>Made with ❤️</footer>
+
+<!-- 🎵 BACKGROUND MUSIC (local MP3, loops forever) -->
+<audio id="bgMusic" src="Kalyaname-Vaibhogame-Parinayame.mp3" loop preload="auto" playsinline></audio>
+
+<!-- Hint shown only when the browser forced a muted start -->
+<div class="sound-hint" id="soundHint">🔔 Tap anywhere for sound</div>
+
+<div class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Play / pause music">🎵</div>
+
+<script>
+  /* ---------- COUNTDOWN ---------- */
+  const weddingDate = new Date("December 18, 2026 10:00:00").getTime();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const diff = weddingDate - now;
+
+    if (diff <= 0) {
+      document.getElementById("days").innerText = "0";
+      document.getElementById("hours").innerText = "0";
+      document.getElementById("minutes").innerText = "0";
+      document.getElementById("seconds").innerText = "0";
+      return;
+    }
+
+    document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById("hours").innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    document.getElementById("minutes").innerText = Math.floor((diff / (1000 * 60)) % 60);
+    document.getElementById("seconds").innerText = Math.floor((diff / 1000) % 60);
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  /* ---------- SCROLL ANIMATION ---------- */
+  const sections = document.querySelectorAll('.section');
+
+  function revealSections() {
+    sections.forEach(sec => {
+      if (sec.getBoundingClientRect().top < window.innerHeight - 100) {
+        sec.classList.add('show');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', revealSections);
+  revealSections();
+
+  /* ---------- ❤️ ✨ PETALS ---------- */
+  for (let i = 0; i < 25; i++) {
+    const petal = document.createElement('div');
+    petal.classList.add('petal');
+
+    petal.innerHTML = Math.random() > 0.5 ? '❤️' : '✨';
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.animationDuration = (5 + Math.random() * 5) + 's';
+    petal.style.animationDelay = (Math.random() * 5) + 's';
+    petal.style.fontSize = (12 + Math.random() * 12) + 'px';
+    petal.style.opacity = Math.random();
+
+    document.body.appendChild(petal);
+  }
+
+  /* ---------- 🎵 BACKGROUND MUSIC (auto-start) ---------- */
+  const bgMusic = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('musicBtn');
+  const soundHint = document.getElementById('soundHint');
+
+  bgMusic.volume = 0.7;          // adjust loudness (0.0 – 1.0)
+  let mutedFallback = false;      // true = playing but silent (browser blocked sound)
+
+  function updateMusicBtn() {
+    if (bgMusic.paused) {
+      musicBtn.textContent = '🎵';
+      musicBtn.title = 'Play music';
+    } else if (bgMusic.muted) {
+      musicBtn.textContent = '🔇';
+      musicBtn.title = 'Unmute music';
+    } else {
+      musicBtn.textContent = '⏸';
+      musicBtn.title = 'Pause music';
+    }
+  }
+
+  function showHint()   { soundHint.classList.add('show'); }
+  function hideHint()   { soundHint.classList.remove('show'); }
+
+  /* 1) Try to play WITH sound */
+  function attemptAutoplay() {
+    bgMusic.muted = false;
+
+    const p = bgMusic.play();
+
+    if (!p || !p.then) {           // very old browsers
+      updateMusicBtn();
+      return;
+    }
+
+    p.then(() => {
+      /* Success: playing with sound on page load */
+      mutedFallback = false;
+      hideHint();
+      updateMusicBtn();
+    }).catch(() => {
+      /* 2) Blocked — start muted so the song is already running */
+      bgMusic.muted = true;
+      bgMusic.play().then(() => {
+        mutedFallback = true;
+        showHint();
+        updateMusicBtn();
+      }).catch(() => {
+        /* 3) Even muted autoplay blocked — wait for first interaction */
+        updateMusicBtn();
+      });
+    });
+  }
+
+  // Fire immediately (before the button is ever pressed)
+  attemptAutoplay();
+  window.addEventListener('load', () => { if (bgMusic.paused) attemptAutoplay(); });
+
+  /* Unmute automatically on the visitor's first interaction */
+  const gestureEvents = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'click'];
+
+  function onFirstGesture() {
+    if (mutedFallback) {
+      bgMusic.muted = false;
+      mutedFallback = false;
+      bgMusic.play().catch(() => {});
+      hideHint();
+      updateMusicBtn();
+      removeGestureListeners();
+    } else if (bgMusic.paused) {
+      attemptAutoplay();
+    }
+  }
+
+  function addGestureListeners() {
+    gestureEvents.forEach(evt =>
+      window.addEventListener(evt, onFirstGesture, { passive: true })
+    );
+  }
+
+  function removeGestureListeners() {
+    gestureEvents.forEach(evt =>
+      window.removeEventListener(evt, onFirstGesture, { passive: true })
+    );
+  }
+
+  addGestureListeners();
+
+  /* Manual button: play / pause / unmute */
+  function toggleMusic() {
+    if (bgMusic.paused) {
+      bgMusic.muted = false;
+      mutedFallback = false;
+      bgMusic.play().catch(() => {});
+      hideHint();
+      removeGestureListeners();
+    } else if (bgMusic.muted) {
+      bgMusic.muted = false;
+      mutedFallback = false;
+      hideHint();
+    } else {
+      bgMusic.pause();
+    }
+  }
+
+  // Keep the icon in sync with the real audio state
+  bgMusic.addEventListener('play', updateMusicBtn);
+  bgMusic.addEventListener('pause', updateMusicBtn);
+
+  updateMusicBtn();
+</script>
+
+</body>
+</html>
