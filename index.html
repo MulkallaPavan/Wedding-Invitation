@@ -5,11 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Naveen & Rasmitha Wedding Invitation</title>
 
-  <!-- Noto Serif (bold) for names and headings -->
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&family=Playfair+Display:wght@600&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&family=Playfair+Display:wght@600&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root { --nav-h: 62px; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 10px);
+    }
 
     body {
       font-family: 'Poppins', sans-serif;
@@ -19,6 +25,91 @@
     }
 
     body.locked { overflow: hidden; }
+
+    /* ================================================================
+       STICKY NAVIGATION BAR
+       ================================================================ */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: rgba(255, 245, 247, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(179, 0, 89, 0.08);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(255, 245, 247, 0.96);
+      box-shadow: 0 6px 24px rgba(179, 0, 89, 0.14);
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: #b30059;
+      text-decoration: none;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .nav-brand span { color: #810141; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-link {
+      display: inline-block;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #810141;
+      text-decoration: none;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(179, 0, 89, 0.12);
+      color: #b30059;
+    }
+
+    .nav-link.active {
+      background: #b30059;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(179, 0, 89, 0.32);
+    }
+
+    .nav-link.active:hover { background: #9e0050; }
 
     /* ================================================================
        SPLASH / OPEN INVITATION
@@ -66,8 +157,6 @@
       inset: 0;
       z-index: 1;
       background: linear-gradient(rgba(255,255,255,0.6), rgba(255,240,245,0.9));
-                  /* url('https://images.unsplash.com/photo-1529636798458-92182e662485'); */
-      /* background: linear-gradient(rgba(0,0,0,0.35), rgba(129,1,65,0.75)); */
     }
 
     .splash-content {
@@ -78,9 +167,7 @@
       align-items: center;
     }
 
-    /* SERIF BOLD for the names */
     .splash-content h1 {
-      /* font-family: 'Noto Serif', Georgia, 'Times New Roman', serif; */
       font-family: 'Great Vibes', cursive;
       color: #b30059;
       font-weight: 700;
@@ -93,7 +180,6 @@
     .splash-content p {
       margin-top: 12px;
       font-family: 'Poppins', sans-serif;
-      /* font-family: 'Great Vibes', cursive; */
       font-size: clamp(0.95rem, 2.5vw, 1.1rem);
       color: #b30059;
       letter-spacing: 3px;
@@ -138,7 +224,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 30px 20px;
+      padding: 90px 20px 30px;
       overflow: hidden;
       background-color: #fff0f5;
       color: #810141;
@@ -178,9 +264,7 @@
       max-width: 900px;
     }
 
-    /* SERIF BOLD for the names */
     .hero-content h1 {
-      /* font-family: 'Noto Serif', Georgia, 'Times New Roman', serif; */
       font-family: 'Playfair Display', serif;
       font-weight: 700;
       font-size: clamp(1.8rem, 7vw, 3.4rem);
@@ -188,7 +272,6 @@
       letter-spacing: 1px;
     }
 
-    /* SERIF BOLD for "Are getting married in" */
     .hero-content h2 {
       font-family: 'Noto Serif', Georgia, 'Times New Roman', serif;
       font-weight: 700;
@@ -226,7 +309,7 @@
       text-align: center;
       opacity: 0;
       transform: translateY(40px);
-      transition: all 1s ease;
+      transition: opacity 1s ease, transform 1s ease;
     }
 
     .section.show {
@@ -272,7 +355,6 @@
       margin-bottom: 10px;
     }
 
-    /* SERIF BOLD for the individual names */
     .name {
       font-family: 'Noto Serif', Georgia, 'Times New Roman', serif;
       font-weight: 700;
@@ -342,33 +424,39 @@
 
     .btn:hover { transform: scale(1.05); }
 
-    /* MUSIC BUTTON (floating) */
+    /* ================================================================
+       FLOATING CONTROLS
+       ================================================================ */
+
+    /* 🎵 Music button — BOTTOM-LEFT */
     .music-btn {
       position: fixed;
       bottom: 20px;
-      right: 20px;
+      left: 20px;
       z-index: 10001;
-      background: #b30059;
-      color: white;
       width: 52px;
       height: 52px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 22px;
-      border-radius: 50px;
+      background: #b30059;
+      color: #fff;
+      border: 0;
+      border-radius: 50%;
       cursor: pointer;
       box-shadow: 0 6px 20px rgba(179, 0, 89, 0.45);
-      transition: transform 0.3s;
+      transition: transform 0.3s, background 0.3s;
       user-select: none;
     }
 
     .music-btn:hover { transform: scale(1.08); }
 
+    /* Sound hint — above the music button */
     .sound-hint {
       position: fixed;
       bottom: 84px;
-      right: 20px;
+      left: 20px;
       z-index: 10001;
       background: rgba(129, 1, 65, 0.92);
       color: #fff;
@@ -385,6 +473,52 @@
     .sound-hint.show {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* ↓ Scroll down button — BOTTOM-RIGHT */
+    .scroll-down-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 10001;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.92);
+      color: #b30059;
+      border: 2px solid #b30059;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(179, 0, 89, 0.28);
+      transition: transform 0.3s, background 0.3s, color 0.3s,
+                  opacity 0.3s, box-shadow 0.3s;
+    }
+
+    .scroll-down-btn:hover {
+      background: #b30059;
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(179, 0, 89, 0.4);
+    }
+
+    .scroll-down-btn.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px);
+    }
+
+    .scroll-arrow {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      animation: arrowBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateY(-2px); }
+      50%      { transform: translateY(3px); }
     }
 
     /* PETALS */
@@ -405,10 +539,18 @@
 
     footer {
       text-align: center;
-      padding: 30px 20px;
+      padding: 30px 20px 100px;
       color: #777;
       font-size: 0.95rem;
       line-height: 1.6;
+    }
+
+    footer h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 4vw, 1.6rem);
+      color: #810141;
+      margin-bottom: 10px;
+      font-weight: 600;
     }
 
     /* ================================================================
@@ -419,9 +561,17 @@
       .hero-bg img   { object-position: center 35%; }
     }
 
+    @media (max-width: 640px) {
+      :root { --nav-h: 56px; }
+
+      .nav-inner { padding: 0 12px; gap: 8px; }
+      .nav-brand { font-size: 1.05rem; }
+      .nav-link  { font-size: 0.8rem; padding: 7px 11px; }
+    }
+
     @media (max-width: 480px) {
       .splash { padding: 24px 18px; }
-      .hero   { padding: 40px 16px; }
+      .hero   { padding: 80px 16px 30px; }
 
       .countdown { gap: 10px; }
       .time-box { padding: 12px 14px; min-width: 68px; }
@@ -434,9 +584,25 @@
       .name { font-size: 1.7rem; }
 
       footer { font-size: 0.85rem; }
+
+      .music-btn,
+      .scroll-down-btn {
+        width: 48px;
+        height: 48px;
+        bottom: 16px;
+      }
+      .music-btn { left: 16px; font-size: 20px; }
+      .scroll-down-btn { right: 16px; }
+      .scroll-arrow { font-size: 20px; }
+      .sound-hint { left: 16px; bottom: 74px; font-size: 11px; }
     }
 
     @media (max-width: 380px) {
+      :root { --nav-h: 52px; }
+
+      .nav-brand { font-size: 0.92rem; }
+      .nav-link  { font-size: 0.74rem; padding: 6px 9px; }
+
       .splash-content h1 { font-size: 1.7rem; }
       .hero-content h1   { font-size: 1.45rem; }
       .hero-content h2   { font-size: 0.9rem; }
@@ -446,6 +612,21 @@
   </style>
 </head>
 <body class="locked">
+
+<!-- ================================================================
+     STICKY NAV BAR
+     ================================================================ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#top" class="nav-brand">N<span>&amp;</span>R</a>
+    <ul class="nav-links">
+      <li><a href="#invitation" class="nav-link">Invitation</a></li>
+      <li><a href="#couple"     class="nav-link">The Couple</a></li>
+      <li><a href="#schedule"   class="nav-link">Schedule</a></li>
+      <li><a href="#venue"      class="nav-link">Venue</a></li>
+    </ul>
+  </div>
+</nav>
 
 <!-- ===== SPLASH ===== -->
 <div class="splash" id="splash">
@@ -472,7 +653,7 @@
 </div>
 
 <!-- ===== HERO ===== -->
-<div class="hero">
+<div class="hero" id="top">
   <div class="hero-bg">
     <picture>
       <source
@@ -501,7 +682,7 @@
 </div>
 
 <!-- INVITATION -->
-<div class="section">
+<div class="section" id="invitation">
   <div class="card">
     <h2>Invitation</h2>
     <p>With Blessings From Family Members, relatives and well-wishers who have showered their love and blessings upon Naveen and Rasmitha as they begin this beautiful new chapter of their lives.</p>
@@ -509,7 +690,7 @@
 </div>
 
 <!-- COUPLE -->
-<div class="section">
+<div class="section" id="couple">
   <div class="card">
     <h2>The Couple</h2>
 
@@ -533,7 +714,7 @@
 </div>
 
 <!-- SCHEDULE -->
-<div class="section">
+<div class="section" id="schedule">
   <div class="card">
     <h2>Wedding Schedule</h2>
 
@@ -556,7 +737,7 @@
 </div>
 
 <!-- VENUE -->
-<div class="section">
+<div class="section" id="venue">
   <div class="card">
     <h2>Venue</h2>
     <p>Jyothirmaya Church, KK2</p>
@@ -567,15 +748,22 @@
 <footer>
   <h1>Your presence is our blessing</h1>
   <p>Kindly join us in celebrating this sacred union and shower the couple with your love and prayers.</p><br>
-  <p>Naveen & Rasmitha — 18th December 2026</p>
+  <p>Naveen &amp; Rasmitha — 18th December 2026</p>
   <p>✨ Eternal love begins with one special day ✨</p>
 </footer>
 
-<!-- 🎵 BACKGROUND MUSIC (starts at 00:00:08) -->
+<!-- 🎵 BACKGROUND MUSIC -->
 <audio id="bgMusic" src="Kalyaname-Vaibhogame-Parinayame.mp3" loop preload="auto" playsinline></audio>
 
 <div class="sound-hint" id="soundHint">🔔 Tap anywhere for sound</div>
-<div class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Play / pause music">🎵</div>
+
+<!-- 🎵 Music button — bottom-LEFT -->
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Play / pause music">🎵</button>
+
+<!-- ↓ Scroll down button — bottom-RIGHT -->
+<button class="scroll-down-btn" id="scrollDownBtn" onclick="scrollToNextSection()" title="Scroll down" aria-label="Scroll down">
+  <span class="scroll-arrow">↓</span>
+</button>
 
 <script>
   /* ---------- COUNTDOWN ---------- */
@@ -602,7 +790,7 @@
   setInterval(updateCountdown, 1000);
   updateCountdown();
 
-  /* ---------- SCROLL ANIMATION ---------- */
+  /* ---------- SCROLL REVEAL ---------- */
   const sections = document.querySelectorAll('.section');
 
   function revealSections() {
@@ -613,7 +801,7 @@
     });
   }
 
-  window.addEventListener('scroll', revealSections);
+  window.addEventListener('scroll', revealSections, { passive: true });
   revealSections();
 
   /* ---------- ❤️ ✨ PETALS ---------- */
@@ -629,7 +817,85 @@
     document.body.appendChild(petal);
   }
 
-  /* ---------- 🎵 BACKGROUND MUSIC (starts at 00:00:08) ---------- */
+  /* ==========================================================
+     🧭 NAVBAR — shadow on scroll + active link
+     ========================================================== */
+  const navbar   = document.getElementById('navbar');
+  const navLinks = document.querySelectorAll('.nav-link');
+  const navTargets = Array.from(document.querySelectorAll('.section[id]'));
+
+  function navHeight() {
+    return navbar ? navbar.offsetHeight : 0;
+  }
+
+  function updateNavbar() {
+    if (window.scrollY > 10) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+
+    const marker = window.scrollY + navHeight() + 60;
+    let currentId = '';
+
+    navTargets.forEach(sec => {
+      const top = sec.getBoundingClientRect().top + window.scrollY;
+      if (top <= marker) currentId = sec.id;
+    });
+
+    navLinks.forEach(link => {
+      link.classList.toggle(
+        'active',
+        link.getAttribute('href') === '#' + currentId
+      );
+    });
+  }
+
+  /* ==========================================================
+     ↓ SCROLL DOWN BUTTON — jump to next section
+     ========================================================== */
+  const scrollDownBtn = document.getElementById('scrollDownBtn');
+
+  function updateScrollBtn() {
+    const docHeight = document.documentElement.scrollHeight;
+    const atBottom  = window.innerHeight + window.scrollY >= docHeight - 80;
+    scrollDownBtn.classList.toggle('hidden', atBottom);
+  }
+
+  function scrollToNextSection() {
+    const targets = Array.from(document.querySelectorAll('.hero, .section'));
+    const targetY = window.scrollY + window.innerHeight * 0.6;
+
+    const next = targets.find(t => {
+      const top = t.getBoundingClientRect().top + window.scrollY;
+      return top > targetY - window.innerHeight * 0.4;
+    });
+
+    if (next) {
+      const top = next.getBoundingClientRect().top + window.scrollY - navHeight() - 12;
+      window.scrollTo({ top, behavior: 'smooth' });
+    } else {
+      window.scrollTo({
+        top: document.documentElement.scrollHeight,
+        behavior: 'smooth'
+      });
+    }
+  }
+
+  /* Combined scroll handler */
+  window.addEventListener('scroll', () => {
+    updateNavbar();
+    updateScrollBtn();
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    updateNavbar();
+    updateScrollBtn();
+  });
+
+  updateNavbar();
+  updateScrollBtn();
+
+  /* ==========================================================
+     🎵 BACKGROUND MUSIC (starts at 00:00:08)
+     ========================================================== */
   const MUSIC_START_SECONDS = 8;
 
   const bgMusic   = document.getElementById('bgMusic');
