@@ -326,6 +326,10 @@
       margin: auto;
       color: #333;
     }
+    /* .card h3 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 8px;
+    } */
 
     .highlight { font-weight: 500; }
 
@@ -646,10 +650,9 @@
 <div class="splash" id="splash">
   <div class="splash-bg">
     <picture>
-      <!-- Portrait / phone crop: taller aspect (0.47) so cover barely crops -->
       <source
         media="(max-aspect-ratio: 1/1)"
-        srcset="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&crop=faces&w=900&h=1900&q=80">
+        srcset="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&crop=faces&w=1000&h=1600&q=80">
       <img
         src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1600&q=80"
         alt="Naveen and Rasmitha"
@@ -671,10 +674,9 @@
 <div class="hero" id="top">
   <div class="hero-bg">
     <picture>
-      <!-- Portrait / phone crop: taller aspect (0.47) so cover barely crops -->
       <source
         media="(max-aspect-ratio: 1/1)"
-        srcset="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&crop=faces&w=900&h=1900&q=80">
+        srcset="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&crop=faces&w=1000&h=1600&q=80">
       <img
         src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80"
         alt="Naveen and Rasmitha"
@@ -756,17 +758,21 @@
 <div class="section" id="venue">
   <div class="card">
     <h2>Venue</h2>
-    <p>Jyothirmaya Church, KK2</p>
+    <h5>Jyothirmaya Church, KK2, Mandamarri</h5>
 
     <!--
+      ────────────────────────────────────────────────────────────────
       PREVIOUS LOCATION (commented out — kept for reference)
 
       <a class="btn"
          href="https://www.google.com/maps/place/Mandamarri+Toll+Plaza/@19.002951,79.4737713,210a,75y,315.61h,90t/data=!3m7!1e1!3m5!1s3htJuEUG_mzaO_j-JpUw9w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D3htJuEUG_mzaO_j-JpUw9w%26yaw%3D315.6106898830913!7i16384!8i8192!4m7!3m6!1s0x3a32b1278ce3be8d:0xbd4b758cec3d8d2f!8m2!3d19.0094321!4d79.4774583!10e5!16s%2Fg%2F11trlt7d3j?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
          target="_blank">View Location</a>
+      ────────────────────────────────────────────────────────────────
     -->
 
-    <!-- NEW LOCATION — Google Maps directions from visitor's current location -->
+    <!-- NEW LOCATION — opens Google Maps directions from the visitor's
+         current location straight to:
+         2F5G+PXV, NH 363, Godavarikhani City Highway, Andgulapet, Telangana 504231 -->
     <a class="btn"
        href="https://www.google.com/maps/dir/?api=1&destination=2F5G%2BPXV%2C%20NH%20363%2C%20Godavarikhani%20City%20Highway%2C%20Andgulapet%2C%20Telangana%20504231"
        target="_blank"
