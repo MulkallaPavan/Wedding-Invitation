@@ -452,7 +452,6 @@
 
     .music-btn:hover { transform: scale(1.08); }
 
-    /* Sound hint — above the music button */
     .sound-hint {
       position: fixed;
       bottom: 84px;
@@ -613,9 +612,7 @@
 </head>
 <body class="locked">
 
-<!-- ================================================================
-     STICKY NAV BAR
-     ================================================================ -->
+<!-- STICKY NAV -->
 <nav class="navbar" id="navbar">
   <div class="nav-inner">
     <a href="#top" class="nav-brand">N<span>&amp;</span>R</a>
@@ -628,7 +625,7 @@
   </div>
 </nav>
 
-<!-- ===== SPLASH ===== -->
+<!-- SPLASH -->
 <div class="splash" id="splash">
   <div class="splash-bg">
     <picture>
@@ -652,7 +649,7 @@
   </div>
 </div>
 
-<!-- ===== HERO ===== -->
+<!-- HERO -->
 <div class="hero" id="top">
   <div class="hero-bg">
     <picture>
@@ -752,15 +749,11 @@
   <p>✨ Eternal love begins with one special day ✨</p>
 </footer>
 
-<!-- 🎵 BACKGROUND MUSIC -->
+<!-- BACKGROUND MUSIC -->
 <audio id="bgMusic" src="Kalyaname-Vaibhogame-Parinayame.mp3" loop preload="auto" playsinline></audio>
 
 <div class="sound-hint" id="soundHint">🔔 Tap anywhere for sound</div>
-
-<!-- 🎵 Music button — bottom-LEFT -->
 <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Play / pause music">🎵</button>
-
-<!-- ↓ Scroll down button — bottom-RIGHT -->
 <button class="scroll-down-btn" id="scrollDownBtn" onclick="scrollToNextSection()" title="Scroll down" aria-label="Scroll down">
   <span class="scroll-arrow">↓</span>
 </button>
@@ -818,7 +811,7 @@
   }
 
   /* ==========================================================
-     🧭 NAVBAR — shadow on scroll + active link
+     🧭 NAVBAR — active link + scroll shadow
      ========================================================== */
   const navbar   = document.getElementById('navbar');
   const navLinks = document.querySelectorAll('.nav-link');
@@ -828,17 +821,48 @@
     return navbar ? navbar.offsetHeight : 0;
   }
 
+  /* When a nav link is clicked we set it active immediately and
+     lock the scroll-based detection for ~1s while smooth scroll runs */
+  let navClickLock = null;
+  let navLockTimer = null;
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      navClickLock = link.getAttribute('href').slice(1);
+      navLinks.forEach(l => l.classList.toggle('active', l === link));
+      clearTimeout(navLockTimer);
+      navLockTimer = setTimeout(() => {
+        navClickLock = null;
+        updateNavbar();          // re-check after scroll settles
+      }, 1000);
+    });
+  });
+
   function updateNavbar() {
     if (window.scrollY > 10) navbar.classList.add('scrolled');
     else navbar.classList.remove('scrolled');
 
-    const marker = window.scrollY + navHeight() + 60;
+    /* While a click-lock is active, keep the clicked link selected */
+    if (navClickLock) return;
+
+    if (!navTargets.length) return;
+
+    /* Near the very bottom of the page → force last section (Venue) */
+    const atBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 80;
+
     let currentId = '';
 
-    navTargets.forEach(sec => {
-      const top = sec.getBoundingClientRect().top + window.scrollY;
-      if (top <= marker) currentId = sec.id;
-    });
+    if (atBottom) {
+      currentId = navTargets[navTargets.length - 1].id;
+    } else {
+      const marker = window.scrollY + navHeight() + 60;
+      navTargets.forEach(sec => {
+        const top = sec.getBoundingClientRect().top + window.scrollY;
+        if (top <= marker) currentId = sec.id;
+      });
+    }
 
     navLinks.forEach(link => {
       link.classList.toggle(
@@ -849,7 +873,7 @@
   }
 
   /* ==========================================================
-     ↓ SCROLL DOWN BUTTON — jump to next section
+     ↓ SCROLL DOWN BUTTON
      ========================================================== */
   const scrollDownBtn = document.getElementById('scrollDownBtn');
 
@@ -879,7 +903,6 @@
     }
   }
 
-  /* Combined scroll handler */
   window.addEventListener('scroll', () => {
     updateNavbar();
     updateScrollBtn();
