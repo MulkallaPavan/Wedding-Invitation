@@ -480,25 +480,32 @@
       bottom: 20px;
       right: 20px;
       z-index: 10001;
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.92);
+      background: linear-gradient(145deg, #ffffff, #ffe4ef);
       color: #b30059;
-      border: 2px solid #b30059;
+      border: 2.5px solid #b30059;
       border-radius: 50%;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(179, 0, 89, 0.28);
+      box-shadow:
+        0 8px 22px rgba(179, 0, 89, 0.30),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 6px rgba(179, 0, 89, 0.10);
       transition: transform 0.3s, background 0.3s, color 0.3s,
                   opacity 0.3s, box-shadow 0.3s;
     }
 
     .scroll-down-btn:hover {
-      background: #b30059;
+      background: linear-gradient(145deg, #b30059, #9e0050);
       color: #ffffff;
-      box-shadow: 0 10px 26px rgba(179, 0, 89, 0.4);
+      box-shadow:
+        0 12px 28px rgba(179, 0, 89, 0.45),
+        inset 0 2px 3px rgba(255, 255, 255, 0.35),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.15);
+      transform: scale(1.06);
     }
 
     .scroll-down-btn.hidden {
@@ -507,11 +514,11 @@
       transform: translateY(20px);
     }
 
+    /* Thick, round-capped SVG arrow */
     .scroll-arrow {
       display: block;
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1;
+      width: 26px;
+      height: 26px;
       animation: arrowBounce 2s ease-in-out infinite;
     }
 
@@ -586,13 +593,13 @@
 
       .music-btn,
       .scroll-down-btn {
-        width: 48px;
-        height: 48px;
+        width: 50px;
+        height: 50px;
         bottom: 16px;
       }
       .music-btn { left: 16px; font-size: 20px; }
       .scroll-down-btn { right: 16px; }
-      .scroll-arrow { font-size: 20px; }
+      .scroll-arrow { width: 23px; height: 23px; }
       .sound-hint { left: 16px; bottom: 74px; font-size: 11px; }
     }
 
@@ -753,9 +760,18 @@
 <audio id="bgMusic" src="Kalyaname-Vaibhogame-Parinayame.mp3" loop preload="auto" playsinline></audio>
 
 <div class="sound-hint" id="soundHint">🔔 Tap anywhere for sound</div>
+
+<!-- 🎵 Music button — bottom-LEFT -->
 <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Play / pause music">🎵</button>
+
+<!-- ↓ Scroll down button — bottom-RIGHT (thick bulged arrow) -->
 <button class="scroll-down-btn" id="scrollDownBtn" onclick="scrollToNextSection()" title="Scroll down" aria-label="Scroll down">
-  <span class="scroll-arrow">↓</span>
+  <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="3.2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 4.5v15" />
+    <path d="M5 12.5 L12 19.5 L19 12.5" />
+  </svg>
 </button>
 
 <script>
@@ -821,8 +837,6 @@
     return navbar ? navbar.offsetHeight : 0;
   }
 
-  /* When a nav link is clicked we set it active immediately and
-     lock the scroll-based detection for ~1s while smooth scroll runs */
   let navClickLock = null;
   let navLockTimer = null;
 
@@ -833,7 +847,7 @@
       clearTimeout(navLockTimer);
       navLockTimer = setTimeout(() => {
         navClickLock = null;
-        updateNavbar();          // re-check after scroll settles
+        updateNavbar();
       }, 1000);
     });
   });
@@ -842,12 +856,9 @@
     if (window.scrollY > 10) navbar.classList.add('scrolled');
     else navbar.classList.remove('scrolled');
 
-    /* While a click-lock is active, keep the clicked link selected */
     if (navClickLock) return;
-
     if (!navTargets.length) return;
 
-    /* Near the very bottom of the page → force last section (Venue) */
     const atBottom =
       window.innerHeight + window.scrollY >=
       document.documentElement.scrollHeight - 80;
