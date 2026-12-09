@@ -448,6 +448,7 @@
       box-shadow: 0 6px 20px rgba(179, 0, 89, 0.45);
       transition: transform 0.3s, background 0.3s;
       user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .music-btn:hover { transform: scale(1.08); }
@@ -485,27 +486,36 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(145deg, #ffffff, #ffe4ef);
+      background-color: #ffffff;
       color: #b30059;
       border: 2.5px solid #b30059;
       border-radius: 50%;
       cursor: pointer;
-      box-shadow:
-        0 8px 22px rgba(179, 0, 89, 0.30),
-        inset 0 2px 3px rgba(255, 255, 255, 0.95),
-        inset 0 -3px 6px rgba(179, 0, 89, 0.10);
-      transition: transform 0.3s, background 0.3s, color 0.3s,
-                  opacity 0.3s, box-shadow 0.3s;
+      overflow: hidden;                    /* clip bouncing arrow inside the circle */
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 8px 22px rgba(179, 0, 89, 0.30);
+      transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease,
+        opacity 0.3s ease;
     }
 
-    .scroll-down-btn:hover {
-      background: linear-gradient(145deg, #b30059, #9e0050);
+    .scroll-down-btn:hover,
+    .scroll-down-btn:focus-visible {
+      background-color: #b30059;
       color: #ffffff;
-      box-shadow:
-        0 12px 28px rgba(179, 0, 89, 0.45),
-        inset 0 2px 3px rgba(255, 255, 255, 0.35),
-        inset 0 -3px 6px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 12px 28px rgba(179, 0, 89, 0.45);
       transform: scale(1.06);
+    }
+
+    .scroll-down-btn:active {
+      background-color: #9e0050;
+      color: #ffffff;
+      transform: scale(0.96);
+      box-shadow: 0 6px 16px rgba(179, 0, 89, 0.40);
     }
 
     .scroll-down-btn.hidden {
@@ -519,6 +529,7 @@
       display: block;
       width: 26px;
       height: 26px;
+      pointer-events: none;
       animation: arrowBounce 2s ease-in-out infinite;
     }
 
@@ -689,7 +700,7 @@
 <div class="section" id="invitation">
   <div class="card">
     <h2>Invitation</h2>
-    <p>With Blessings from Family Members, Relatives and Well-Wishers who have showered their love and blessings upon Naveen and Rasmitha as they begin this beautiful new chapter of their lives.</p>
+    <p>With Blessings from Family Members, Relatives and Well-wishers who have showered their love and blessings upon Naveen and Rasmitha as they begin this beautiful new chapter of their lives.</p>
   </div>
 </div>
 
