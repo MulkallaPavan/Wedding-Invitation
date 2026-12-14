@@ -1,16 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Naveen & Rasmitha Wedding Invitation</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&family=Playfair+Display:wght@600&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&family=Playfair+Display:wght@600&family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
 
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-    :root { --nav-h: 62px; }
+    :root {
+      --nav-h: 62px;
+    }
 
     html {
       scroll-behavior: smooth;
@@ -24,7 +33,9 @@
       overflow-x: hidden;
     }
 
-    body.locked { overflow: hidden; }
+    body.locked {
+      overflow: hidden;
+    }
 
     /* ================================================================
        STICKY NAVIGATION BAR
@@ -71,7 +82,10 @@
       white-space: nowrap;
       flex: 0 0 auto;
     }
-    .nav-brand span { color: #810141; }
+
+    .nav-brand span {
+      color: #810141;
+    }
 
     .nav-links {
       display: flex;
@@ -84,7 +98,10 @@
       -webkit-overflow-scrolling: touch;
       max-width: 100%;
     }
-    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
 
     .nav-link {
       display: inline-block;
@@ -109,7 +126,9 @@
       box-shadow: 0 4px 12px rgba(179, 0, 89, 0.32);
     }
 
-    .nav-link.active:hover { background: #9e0050; }
+    .nav-link.active:hover {
+      background: #9e0050;
+    }
 
     /* ================================================================
        SPLASH / OPEN INVITATION
@@ -141,12 +160,14 @@
       inset: 0;
       z-index: 0;
     }
+
     .splash-bg picture,
     .splash-bg img {
       display: block;
       width: 100%;
       height: 100%;
     }
+
     .splash-bg img {
       object-fit: cover;
       object-position: center 30%;
@@ -156,7 +177,7 @@
       position: absolute;
       inset: 0;
       z-index: 1;
-      background: linear-gradient(rgba(255,255,255,0.6), rgba(255,240,245,0.9));
+      background: linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 240, 245, 0.9));
     }
 
     .splash-content {
@@ -174,7 +195,7 @@
       font-size: clamp(2rem, 6.5vw, 3.6rem);
       line-height: 1.2;
       letter-spacing: 1px;
-      text-shadow: 0 4px 20px rgba(0,0,0,0.35);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
     }
 
     .splash-content p {
@@ -198,19 +219,26 @@
       font-size: 1.05rem;
       font-weight: 500;
       cursor: pointer;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
       animation: pulse 2.2s ease-in-out infinite;
     }
 
     .open-btn:hover {
       transform: scale(1.06);
-      box-shadow: 0 14px 38px rgba(0,0,0,0.4);
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.4);
     }
 
     @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50%      { transform: scale(1.04); }
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.04);
+      }
     }
 
     /* ================================================================
@@ -235,12 +263,14 @@
       inset: 0;
       z-index: 0;
     }
+
     .hero-bg picture,
     .hero-bg img {
       display: block;
       width: 100%;
       height: 100%;
     }
+
     .hero-bg img {
       object-fit: cover;
       object-position: center 30%;
@@ -250,7 +280,7 @@
       position: absolute;
       inset: 0;
       z-index: 1;
-      background: linear-gradient(rgba(0,0,0,0.3), rgba(255,240,245,0.9));
+      background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(255, 240, 245, 0.9));
     }
 
     .hero-content {
@@ -291,7 +321,7 @@
     }
 
     .time-box {
-      background: rgba(255,255,255,0.2);
+      background: rgba(255, 255, 255, 0.2);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       padding: 15px 20px;
@@ -300,8 +330,13 @@
       min-width: 78px;
     }
 
-    .time-box h3 { font-size: 1.8rem; }
-    .time-box p  { font-size: 0.85rem; }
+    .time-box h3 {
+      font-size: 1.8rem;
+    }
+
+    .time-box p {
+      font-size: 0.85rem;
+    }
 
     /* SECTION */
     .section {
@@ -318,20 +353,23 @@
     }
 
     .card {
-      background: linear-gradient(rgba(195, 138, 138, 0.3), rgba(255,240,245,0.9));
+      background: linear-gradient(rgba(195, 138, 138, 0.3), rgba(255, 240, 245, 0.9));
       padding: 30px;
       border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
       max-width: 800px;
       margin: auto;
       color: #333;
     }
+
     /* .card h3 {
       font-family: 'Playfair Display', serif;
       margin-bottom: 8px;
     } */
 
-    .highlight { font-weight: 500; }
+    .highlight {
+      font-weight: 500;
+    }
 
     /* COUPLE */
     .couple-container {
@@ -345,14 +383,16 @@
     .person {
       flex: 1;
       min-width: 260px;
-      background: rgba(255,255,255,0.4);
+      background: rgba(255, 255, 255, 0.4);
       padding: 25px;
       border-radius: 15px;
       backdrop-filter: blur(10px);
       transition: 0.3s;
     }
 
-    .person:hover { transform: translateY(-5px); }
+    .person:hover {
+      transform: translateY(-5px);
+    }
 
     .person h3 {
       font-family: 'Playfair Display', serif;
@@ -380,14 +420,16 @@
     .schedule-box {
       flex: 1;
       min-width: 180px;
-      background: rgba(255,255,255,0.4);
+      background: rgba(255, 255, 255, 0.4);
       padding: 20px;
       border-radius: 15px;
       backdrop-filter: blur(10px);
       transition: 0.3s;
     }
 
-    .schedule-box:hover { transform: translateY(-5px); }
+    .schedule-box:hover {
+      transform: translateY(-5px);
+    }
 
     .schedule-box h3 {
       font-family: 'Playfair Display', serif;
@@ -426,7 +468,9 @@
       transition: 0.3s;
     }
 
-    .btn:hover { transform: scale(1.05); }
+    .btn:hover {
+      transform: scale(1.05);
+    }
 
     /* ================================================================
        FLOATING CONTROLS
@@ -455,7 +499,9 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .music-btn:hover { transform: scale(1.08); }
+    .music-btn:hover {
+      transform: scale(1.08);
+    }
 
     .sound-hint {
       position: fixed;
@@ -467,7 +513,7 @@
       font-size: 12px;
       padding: 8px 14px;
       border-radius: 20px;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
       opacity: 0;
       transform: translateY(6px);
       transition: opacity 0.4s, transform 0.4s;
@@ -537,8 +583,15 @@
     }
 
     @keyframes arrowBounce {
-      0%, 100% { transform: translateY(-2px); }
-      50%      { transform: translateY(3px); }
+
+      0%,
+      100% {
+        transform: translateY(-2px);
+      }
+
+      50% {
+        transform: translateY(3px);
+      }
     }
 
     /* PETALS */
@@ -554,7 +607,9 @@
     }
 
     @keyframes fall {
-      to { transform: translateY(100vh); }
+      to {
+        transform: translateY(100vh);
+      }
     }
 
     footer {
@@ -577,35 +632,83 @@
        RESPONSIVE
        ================================================================ */
     @media (max-aspect-ratio: 1/1) {
-      .splash-bg img { object-position: center center; }
-      .hero-bg img   { object-position: center 35%; }
+      .splash-bg img {
+        object-position: center center;
+      }
+
+      .hero-bg img {
+        object-position: center 35%;
+      }
     }
 
     @media (max-width: 640px) {
-      :root { --nav-h: 56px; }
+      :root {
+        --nav-h: 56px;
+      }
 
-      .nav-inner { padding: 0 12px; gap: 8px; }
-      .nav-brand { font-size: 1.05rem; }
-      .nav-link  { font-size: 0.8rem; padding: 7px 11px; }
+      .nav-inner {
+        padding: 0 12px;
+        gap: 8px;
+      }
+
+      .nav-brand {
+        font-size: 1.05rem;
+      }
+
+      .nav-link {
+        font-size: 0.8rem;
+        padding: 7px 11px;
+      }
     }
 
     @media (max-width: 480px) {
-      .splash { padding: 24px 18px; }
-      .hero   { padding: 80px 16px 30px; }
+      .splash {
+        padding: 24px 18px;
+      }
 
-      .countdown { gap: 10px; }
-      .time-box { padding: 12px 14px; min-width: 68px; }
-      .time-box h3 { font-size: 1.4rem; }
-      .time-box p  { font-size: 0.72rem; }
+      .hero {
+        padding: 80px 16px 30px;
+      }
 
-      .splash-content h1 { font-size: 1.9rem; }
+      .countdown {
+        gap: 10px;
+      }
+
+      .time-box {
+        padding: 12px 14px;
+        min-width: 68px;
+      }
+
+      .time-box h3 {
+        font-size: 1.4rem;
+      }
+
+      .time-box p {
+        font-size: 0.72rem;
+      }
+
+      .splash-content h1 {
+        font-size: 1.9rem;
+      }
+
       /* .hero-content h1   { font-size: 1.6rem; letter-spacing: 0.5px; }
       .hero-content h2   { font-size: 0.98rem; } */
-      .hero-content h1   { font-size: 2.5rem; letter-spacing: 0.5px; }
-      .hero-content h2   { font-size: 1.2rem; }
-      .name { font-size: 1.7rem; }
+      .hero-content h1 {
+        font-size: 2.5rem;
+        letter-spacing: 0.5px;
+      }
 
-      footer { font-size: 0.85rem; }
+      .hero-content h2 {
+        font-size: 1.2rem;
+      }
+
+      .name {
+        font-size: 1.7rem;
+      }
+
+      footer {
+        font-size: 0.85rem;
+      }
 
       .music-btn,
       .scroll-down-btn {
@@ -613,158 +716,205 @@
         height: 50px;
         bottom: 16px;
       }
-      .music-btn { left: 16px; font-size: 20px; }
-      .scroll-down-btn { right: 16px; }
-      .scroll-arrow { width: 23px; height: 23px; }
-      .sound-hint { left: 16px; bottom: 74px; font-size: 11px; }
+
+      .music-btn {
+        left: 16px;
+        font-size: 20px;
+      }
+
+      .scroll-down-btn {
+        right: 16px;
+      }
+
+      .scroll-arrow {
+        width: 23px;
+        height: 23px;
+      }
+
+      .sound-hint {
+        left: 16px;
+        bottom: 74px;
+        font-size: 11px;
+      }
     }
 
     @media (max-width: 380px) {
-      :root { --nav-h: 52px; }
+      :root {
+        --nav-h: 52px;
+      }
 
-      .nav-brand { font-size: 0.92rem; }
-      .nav-link  { font-size: 0.74rem; padding: 6px 9px; }
+      .nav-brand {
+        font-size: 0.92rem;
+      }
 
-      .splash-content h1 { font-size: 1.7rem; }
+      .nav-link {
+        font-size: 0.74rem;
+        padding: 6px 9px;
+      }
+
+      .splash-content h1 {
+        font-size: 1.7rem;
+      }
+
       /* .hero-content h1   { font-size: 1.45rem; }
       .hero-content h2   { font-size: 0.9rem; } */
-      .hero-content h1   { font-size: 2.0rem; }
-      .hero-content h2   { font-size: 1.0rem; }
-      .time-box  { min-width: 62px; padding: 10px 12px; }
-      .time-box h3 { font-size: 1.2rem; }
+      .hero-content h1 {
+        font-size: 2.0rem;
+      }
+
+      .hero-content h2 {
+        font-size: 1.0rem;
+      }
+
+      .time-box {
+        min-width: 62px;
+        padding: 10px 12px;
+      }
+
+      .time-box h3 {
+        font-size: 1.2rem;
+      }
     }
   </style>
 </head>
+
 <body class="locked">
 
-<!-- STICKY NAV -->
-<nav class="navbar" id="navbar">
-  <div class="nav-inner">
-    <a href="#top" class="nav-brand">N<span>&amp;</span>R</a>
-    <ul class="nav-links">
-      <li><a href="#invitation" class="nav-link">Invitation</a></li>
-      <li><a href="#couple"     class="nav-link">The Couple</a></li>
-      <li><a href="#schedule"   class="nav-link">Schedule</a></li>
-      <li><a href="#venue"      class="nav-link">Venue</a></li>
-    </ul>
-  </div>
-</nav>
+  <!-- STICKY NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand">N<span>&amp;</span>R</a>
+      <ul class="nav-links">
+        <li><a href="#invitation" class="nav-link">Invitation</a></li>
+        <li><a href="#couple" class="nav-link">The Couple</a></li>
+        <li><a href="#schedule" class="nav-link">Schedule</a></li>
+        <li><a href="#venue" class="nav-link">Venue</a></li>
+      </ul>
+    </div>
+  </nav>
 
-<!-- SPLASH -->
-<div class="splash" id="splash">
-  <div class="splash-bg">
-    <picture>
-      <source
-        media="(max-aspect-ratio: 1/1)"
-        srcset="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&crop=faces&w=1000&h=1600&q=80">
-      <img
-        src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1600&q=80"
-        alt="Naveen and Rasmitha"
-        loading="eager"
-        decoding="async">
-    </picture>
-  </div>
-  <div class="splash-overlay"></div>
+  <!-- SPLASH -->
+  <div class="splash" id="splash">
+    <div class="splash-bg">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)"
+          srcset="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&crop=faces&w=1000&h=1600&q=80">
+        <img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1600&q=80"
+          alt="Naveen and Rasmitha" loading="eager" decoding="async">
+      </picture>
+    </div>
+    <div class="splash-overlay"></div>
 
-  <div class="splash-content">
-    <h1>Mulkalla's &nbsp;Wedding&nbsp; Invitation</h1><br>
-    <h1>Naveen &nbsp;&amp;&nbsp; Rasmitha</h1>
-    <p>Are getting married</p>
-    <button class="open-btn" id="openBtn" onclick="startExperience()">💌 Open Invitation</button>
-  </div>
-</div>
-
-<!-- HERO -->
-<div class="hero" id="top">
-  <div class="hero-bg">
-    <picture>
-      <source
-        media="(max-aspect-ratio: 1/1)"
-        srcset="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&crop=faces&w=1000&h=1600&q=80">
-      <img
-        src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80"
-        alt="Naveen and Rasmitha"
-        loading="eager"
-        decoding="async">
-    </picture>
-  </div>
-  <div class="hero-overlay"></div>
-
-  <div class="hero-content">
-    <h1>Naveen &amp; Rasmitha</h1>
-    <h2>Are getting married in</h2>
-
-    <div class="countdown">
-      <div class="time-box"><h3 id="days"></h3><p>Days</p></div>
-      <div class="time-box"><h3 id="hours"></h3><p>Hours</p></div>
-      <div class="time-box"><h3 id="minutes"></h3><p>Minutes</p></div>
-      <div class="time-box"><h3 id="seconds"></h3><p>Seconds</p></div>
+    <div class="splash-content">
+      <h1>Mulkalla's &nbsp;Wedding&nbsp; Invitation</h1><br>
+      <h1>Naveen &nbsp;&amp;&nbsp; Rasmitha</h1>
+      <p>Are getting married</p>
+      <button class="open-btn" id="openBtn" onclick="startExperience()">💌 Open Invitation</button>
     </div>
   </div>
-</div>
 
-<!-- INVITATION -->
-<div class="section" id="invitation">
-  <div class="card">
-    <h2>Invitation</h2>
-    <p>We cordially request the honour of your gracious presence as Naveen & Rasmitha exchange their vows and begins their beautiful journey of togetherness. <br>With the blessings of our family members, relatives and well-wishers, who have showered the couple with their love, affection and blessings, we look forward to celebrating this special occasion with you.</p>
-  </div>
-</div>
+  <!-- HERO -->
+  <div class="hero" id="top">
+    <div class="hero-bg">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)"
+          srcset="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&crop=faces&w=1000&h=1600&q=80">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80"
+          alt="Naveen and Rasmitha" loading="eager" decoding="async">
+      </picture>
+    </div>
+    <div class="hero-overlay"></div>
 
-<!-- COUPLE -->
-<div class="section" id="couple">
-  <div class="card">
-    <h2>The Couple</h2>
+    <div class="hero-content">
+      <h1>Naveen &amp; Rasmitha</h1>
+      <h2>Are getting married in</h2>
 
-    <div class="couple-container">
-      <div class="person">
-        <h3>Groom</h3>
-        <p class="name">Naveen</p>
-        <p>Son of</p>
-        <p class="highlight">Mulkalla Vasantha & Narsaiah</p>
-      </div>
-
-      <div class="person">
-        <h3>Bride</h3>
-        <p class="name">Rasmitha</p>
-        <p>Daughter of</p>
-        <p class="highlight">Late. Neruvatla Aruna & Late. Banaiah</p>
+      <div class="countdown">
+        <div class="time-box">
+          <h3 id="days"></h3>
+          <p>Days</p>
+        </div>
+        <div class="time-box">
+          <h3 id="hours"></h3>
+          <p>Hours</p>
+        </div>
+        <div class="time-box">
+          <h3 id="minutes"></h3>
+          <p>Minutes</p>
+        </div>
+        <div class="time-box">
+          <h3 id="seconds"></h3>
+          <p>Seconds</p>
+        </div>
       </div>
     </div>
-
   </div>
-</div>
 
-<!-- SCHEDULE -->
-<div class="section" id="schedule">
-  <div class="card">
-    <h2>Wedding Schedule</h2>
-
-    <div class="schedule-container">
-      <div class="schedule-box">
-        <h3>Date</h3>
-        <p>December 18, 2026</p>
-      </div>
-      <div class="schedule-box">
-        <h3>Day</h3>
-        <p>Friday</p>
-      </div>
-      <div class="schedule-box">
-        <h3>Time</h3>
-        <p>10:30 AM</p>
-      </div>
+  <!-- INVITATION -->
+  <div class="section" id="invitation">
+    <div class="card">
+      <h2>Invitation</h2>
+      <p>We cordially request the honour of your gracious presence as Naveen & Rasmitha exchange their vows and begins
+        their beautiful journey of togetherness. <br>With the blessings of our family members, relatives and
+        well-wishers, who have showered the couple with their love, affection and blessings, we look forward to
+        celebrating this special occasion with you.</p>
     </div>
-
   </div>
-</div>
 
-<!-- VENUE -->
-<div class="section" id="venue">
-  <div class="card">
-    <h2>Venue</h2>
-    <h5>Jyothirmaya Church, KK2, Mandamarri</h5>
+  <!-- COUPLE -->
+  <div class="section" id="couple">
+    <div class="card">
+      <h2>The Couple</h2>
 
-    <!--
+      <div class="couple-container">
+        <div class="person">
+          <h3>Groom</h3>
+          <p class="name">Naveen</p>
+          <p>Son of</p>
+          <p class="highlight">Mulkalla Vasantha & Narsaiah</p>
+        </div>
+
+        <div class="person">
+          <h3>Bride</h3>
+          <p class="name">Rasmitha</p>
+          <p>Daughter of</p>
+          <p class="highlight">Late. Neruvatla Aruna & Late. Banaiah</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div class="section" id="schedule">
+    <div class="card">
+      <h2>Wedding Schedule</h2>
+
+      <div class="schedule-container">
+        <div class="schedule-box">
+          <h3>Date</h3>
+          <p>December 18, 2026</p>
+        </div>
+        <div class="schedule-box">
+          <h3>Day</h3>
+          <p>Friday</p>
+        </div>
+        <div class="schedule-box">
+          <h3>Time</h3>
+          <p>10:30 AM</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- VENUE -->
+  <div class="section" id="venue">
+    <div class="card">
+      <h2>Venue</h2>
+      <h5>Jyothirmaya Church, KK2, Mandamarri</h5>
+
+      <!--
       ────────────────────────────────────────────────────────────────
       PREVIOUS LOCATION (commented out — kept for reference)
 
@@ -774,320 +924,321 @@
       ────────────────────────────────────────────────────────────────
     -->
 
-    <!-- NEW LOCATION — opens Google Maps directions from the visitor's
+      <!-- NEW LOCATION — opens Google Maps directions from the visitor's
          current location straight to:
          2F5G+PXV, NH 363, Godavarikhani City Highway, Andgulapet, Telangana 504231 -->
-    <!-- <a class="btn"
+      <!-- <a class="btn"
        href="https://www.google.com/maps/dir/?api=1&destination=2F5G%2BPXV%2C%20NH%20363%2C%20Godavarikhani%20City%20Highway%2C%20Andgulapet%2C%20Telangana%20504231"
        target="_blank"
        rel="noopener noreferrer">View Location</a> -->
-       <a class="btn"
-       href="https://www.google.com/maps/dir/?api=1&destination=19.0030278,79.4732222"
-       target="_blank"
-       rel="noopener noreferrer">View Location</a>
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=2F3F%2B675%2C%20Mandamarri%2C%20Telangana"
+        target="_blank" rel="noopener noreferrer">View Location</a>
+      <!-- <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=19.0030278,79.4732222" target="_blank"
+        rel="noopener noreferrer">View Location</a> -->
+    </div>
   </div>
-</div>
 
-<footer>
-  <h1>Your presence is our blessing</h1>
-  <p>Kindly join us in celebrating this sacred union and shower the couple with your love and prayers.</p><br>
-  <p>Naveen &amp; Rasmitha — 18th December 2026</p>
-  <p>✨ Eternal love begins with one special day ✨</p>
-</footer>
+  <footer>
+    <h1>Your presence is our blessing</h1>
+    <p>Kindly join us in celebrating this sacred union and shower the couple with your love and prayers.</p><br>
+    <p>Naveen &amp; Rasmitha — 18th December 2026</p>
+    <p>✨ Eternal love begins with one special day ✨</p>
+  </footer>
 
-<!-- BACKGROUND MUSIC -->
-<audio id="bgMusic" src="Kalyaname-Vaibhogame-Parinayame.mp3" loop preload="auto" playsinline></audio>
+  <!-- BACKGROUND MUSIC -->
+  <audio id="bgMusic" src="Kalyaname-Vaibhogame-Parinayame.mp3" loop preload="auto" playsinline></audio>
 
-<div class="sound-hint" id="soundHint">🔔 Tap anywhere for sound</div>
+  <div class="sound-hint" id="soundHint">🔔 Tap anywhere for sound</div>
 
-<!-- 🎵 Music button — bottom-LEFT -->
-<button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Play / pause music">🎵</button>
+  <!-- 🎵 Music button — bottom-LEFT -->
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Play / pause music">🎵</button>
 
-<!-- ↓ Scroll down button — bottom-RIGHT -->
-<button class="scroll-down-btn" id="scrollDownBtn" onclick="scrollToNextSection()" title="Scroll down" aria-label="Scroll down">
-  <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none"
-       stroke="currentColor" stroke-width="3.2"
-       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M12 4.5v15" />
-    <path d="M5 12.5 L12 19.5 L19 12.5" />
-  </svg>
-</button>
+  <!-- ↓ Scroll down button — bottom-RIGHT -->
+  <button class="scroll-down-btn" id="scrollDownBtn" onclick="scrollToNextSection()" title="Scroll down"
+    aria-label="Scroll down">
+    <svg class="scroll-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 4.5v15" />
+      <path d="M5 12.5 L12 19.5 L19 12.5" />
+    </svg>
+  </button>
 
-<script>
-  /* ---------- COUNTDOWN ---------- */
-  const weddingDate = new Date("December 18, 2026 10:30:00").getTime();
+  <script>
+    /* ---------- COUNTDOWN ---------- */
+    const weddingDate = new Date("December 18, 2026 10:30:00").getTime();
 
-  function updateCountdown() {
-    const now = new Date().getTime();
-    const diff = weddingDate - now;
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = weddingDate - now;
 
-    if (diff <= 0) {
-      document.getElementById("days").innerText = "0";
-      document.getElementById("hours").innerText = "0";
-      document.getElementById("minutes").innerText = "0";
-      document.getElementById("seconds").innerText = "0";
-      return;
+      if (diff <= 0) {
+        document.getElementById("days").innerText = "0";
+        document.getElementById("hours").innerText = "0";
+        document.getElementById("minutes").innerText = "0";
+        document.getElementById("seconds").innerText = "0";
+        return;
+      }
+
+      document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById("hours").innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById("minutes").innerText = Math.floor((diff / (1000 * 60)) % 60);
+      document.getElementById("seconds").innerText = Math.floor((diff / 1000) % 60);
     }
 
-    document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
-    document.getElementById("hours").innerText = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    document.getElementById("minutes").innerText = Math.floor((diff / (1000 * 60)) % 60);
-    document.getElementById("seconds").innerText = Math.floor((diff / 1000) % 60);
-  }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
 
-  setInterval(updateCountdown, 1000);
-  updateCountdown();
+    /* ---------- SCROLL REVEAL ---------- */
+    const sections = document.querySelectorAll('.section');
 
-  /* ---------- SCROLL REVEAL ---------- */
-  const sections = document.querySelectorAll('.section');
-
-  function revealSections() {
-    sections.forEach(sec => {
-      if (sec.getBoundingClientRect().top < window.innerHeight - 100) {
-        sec.classList.add('show');
-      }
-    });
-  }
-
-  window.addEventListener('scroll', revealSections, { passive: true });
-  revealSections();
-
-  /* ---------- ❤️ ✨ PETALS ---------- */
-  for (let i = 0; i < 25; i++) {
-    const petal = document.createElement('div');
-    petal.classList.add('petal');
-    petal.innerHTML = Math.random() > 0.5 ? '💖' : '✨';
-    petal.style.left = Math.random() * 100 + 'vw';
-    petal.style.animationDuration = (5 + Math.random() * 5) + 's';
-    petal.style.animationDelay = (Math.random() * 5) + 's';
-    petal.style.fontSize = (12 + Math.random() * 12) + 'px';
-    petal.style.opacity = Math.random();
-    document.body.appendChild(petal);
-  }
-
-  /* ==========================================================
-     🧭 NAVBAR — active link + scroll shadow
-     ========================================================== */
-  const navbar   = document.getElementById('navbar');
-  const navLinks = document.querySelectorAll('.nav-link');
-  const navTargets = Array.from(document.querySelectorAll('.section[id]'));
-
-  function navHeight() {
-    return navbar ? navbar.offsetHeight : 0;
-  }
-
-  let navClickLock = null;
-  let navLockTimer = null;
-
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      navClickLock = link.getAttribute('href').slice(1);
-      navLinks.forEach(l => l.classList.toggle('active', l === link));
-      clearTimeout(navLockTimer);
-      navLockTimer = setTimeout(() => {
-        navClickLock = null;
-        updateNavbar();
-      }, 1000);
-    });
-  });
-
-  function updateNavbar() {
-    if (window.scrollY > 10) navbar.classList.add('scrolled');
-    else navbar.classList.remove('scrolled');
-
-    if (navClickLock) return;
-    if (!navTargets.length) return;
-
-    const atBottom =
-      window.innerHeight + window.scrollY >=
-      document.documentElement.scrollHeight - 80;
-
-    let currentId = '';
-
-    if (atBottom) {
-      currentId = navTargets[navTargets.length - 1].id;
-    } else {
-      const marker = window.scrollY + navHeight() + 60;
-      navTargets.forEach(sec => {
-        const top = sec.getBoundingClientRect().top + window.scrollY;
-        if (top <= marker) currentId = sec.id;
+    function revealSections() {
+      sections.forEach(sec => {
+        if (sec.getBoundingClientRect().top < window.innerHeight - 100) {
+          sec.classList.add('show');
+        }
       });
     }
+
+    window.addEventListener('scroll', revealSections, { passive: true });
+    revealSections();
+
+    /* ---------- ❤️ ✨ PETALS ---------- */
+    for (let i = 0; i < 25; i++) {
+      const petal = document.createElement('div');
+      petal.classList.add('petal');
+      petal.innerHTML = Math.random() > 0.5 ? '💖' : '✨';
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.animationDuration = (5 + Math.random() * 5) + 's';
+      petal.style.animationDelay = (Math.random() * 5) + 's';
+      petal.style.fontSize = (12 + Math.random() * 12) + 'px';
+      petal.style.opacity = Math.random();
+      document.body.appendChild(petal);
+    }
+
+    /* ==========================================================
+       🧭 NAVBAR — active link + scroll shadow
+       ========================================================== */
+    const navbar = document.getElementById('navbar');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const navTargets = Array.from(document.querySelectorAll('.section[id]'));
+
+    function navHeight() {
+      return navbar ? navbar.offsetHeight : 0;
+    }
+
+    let navClickLock = null;
+    let navLockTimer = null;
 
     navLinks.forEach(link => {
-      link.classList.toggle(
-        'active',
-        link.getAttribute('href') === '#' + currentId
-      );
-    });
-  }
-
-  /* ==========================================================
-     ↓ SCROLL DOWN BUTTON
-     ========================================================== */
-  const scrollDownBtn = document.getElementById('scrollDownBtn');
-
-  function updateScrollBtn() {
-    const docHeight = document.documentElement.scrollHeight;
-    const atBottom  = window.innerHeight + window.scrollY >= docHeight - 80;
-    scrollDownBtn.classList.toggle('hidden', atBottom);
-  }
-
-  function scrollToNextSection() {
-    const targets = Array.from(document.querySelectorAll('.hero, .section'));
-    const targetY = window.scrollY + window.innerHeight * 0.6;
-
-    const next = targets.find(t => {
-      const top = t.getBoundingClientRect().top + window.scrollY;
-      return top > targetY - window.innerHeight * 0.4;
+      link.addEventListener('click', () => {
+        navClickLock = link.getAttribute('href').slice(1);
+        navLinks.forEach(l => l.classList.toggle('active', l === link));
+        clearTimeout(navLockTimer);
+        navLockTimer = setTimeout(() => {
+          navClickLock = null;
+          updateNavbar();
+        }, 1000);
+      });
     });
 
-    if (next) {
-      const top = next.getBoundingClientRect().top + window.scrollY - navHeight() - 12;
-      window.scrollTo({ top, behavior: 'smooth' });
-    } else {
-      window.scrollTo({
-        top: document.documentElement.scrollHeight,
-        behavior: 'smooth'
+    function updateNavbar() {
+      if (window.scrollY > 10) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+
+      if (navClickLock) return;
+      if (!navTargets.length) return;
+
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 80;
+
+      let currentId = '';
+
+      if (atBottom) {
+        currentId = navTargets[navTargets.length - 1].id;
+      } else {
+        const marker = window.scrollY + navHeight() + 60;
+        navTargets.forEach(sec => {
+          const top = sec.getBoundingClientRect().top + window.scrollY;
+          if (top <= marker) currentId = sec.id;
+        });
+      }
+
+      navLinks.forEach(link => {
+        link.classList.toggle(
+          'active',
+          link.getAttribute('href') === '#' + currentId
+        );
       });
     }
-  }
 
-  window.addEventListener('scroll', () => {
-    updateNavbar();
-    updateScrollBtn();
-  }, { passive: true });
+    /* ==========================================================
+       ↓ SCROLL DOWN BUTTON
+       ========================================================== */
+    const scrollDownBtn = document.getElementById('scrollDownBtn');
 
-  window.addEventListener('resize', () => {
-    updateNavbar();
-    updateScrollBtn();
-  });
-
-  updateNavbar();
-  updateScrollBtn();
-
-  /* ==========================================================
-     🎵 BACKGROUND MUSIC (starts at 00:00:08)
-     ========================================================== */
-  const MUSIC_START_SECONDS = 8;
-
-  const bgMusic   = document.getElementById('bgMusic');
-  const musicBtn  = document.getElementById('musicBtn');
-  const soundHint = document.getElementById('soundHint');
-  const splash    = document.getElementById('splash');
-
-  bgMusic.volume = 0.7;
-
-  let mutedFallback    = false;
-  let hasSeekedToStart = false;
-
-  function seekToMusicStart() {
-    if (hasSeekedToStart) return;
-    if (!isFinite(bgMusic.duration) || bgMusic.duration <= MUSIC_START_SECONDS) return;
-    try {
-      bgMusic.currentTime = MUSIC_START_SECONDS;
-      hasSeekedToStart = true;
-    } catch (e) { /* ignore */ }
-  }
-
-  bgMusic.addEventListener('loadedmetadata', seekToMusicStart);
-
-  function updateMusicBtn() {
-    if (bgMusic.paused) {
-      musicBtn.textContent = '🎵'; musicBtn.title = 'Play music';
-    } else if (bgMusic.muted) {
-      musicBtn.textContent = '🔇'; musicBtn.title = 'Unmute music';
-    } else {
-      musicBtn.textContent = '⏸'; musicBtn.title = 'Pause music';
+    function updateScrollBtn() {
+      const docHeight = document.documentElement.scrollHeight;
+      const atBottom = window.innerHeight + window.scrollY >= docHeight - 80;
+      scrollDownBtn.classList.toggle('hidden', atBottom);
     }
-  }
 
-  function showHint() { soundHint.classList.add('show'); }
-  function hideHint() { soundHint.classList.remove('show'); }
+    function scrollToNextSection() {
+      const targets = Array.from(document.querySelectorAll('.hero, .section'));
+      const targetY = window.scrollY + window.innerHeight * 0.6;
 
-  function playWithSound() {
-    seekToMusicStart();
-    bgMusic.muted = false;
+      const next = targets.find(t => {
+        const top = t.getBoundingClientRect().top + window.scrollY;
+        return top > targetY - window.innerHeight * 0.4;
+      });
+
+      if (next) {
+        const top = next.getBoundingClientRect().top + window.scrollY - navHeight() - 12;
+        window.scrollTo({ top, behavior: 'smooth' });
+      } else {
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: 'smooth'
+        });
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      updateNavbar();
+      updateScrollBtn();
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      updateNavbar();
+      updateScrollBtn();
+    });
+
+    updateNavbar();
+    updateScrollBtn();
+
+    /* ==========================================================
+       🎵 BACKGROUND MUSIC (starts at 00:00:08)
+       ========================================================== */
+    const MUSIC_START_SECONDS = 8;
+
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    const soundHint = document.getElementById('soundHint');
+    const splash = document.getElementById('splash');
+
     bgMusic.volume = 0.7;
 
-    const p = bgMusic.play();
-    if (p && p.then) {
-      p.then(() => { hideHint(); updateMusicBtn(); })
-       .catch(() => {
-         bgMusic.muted = true;
-         mutedFallback = true;
-         bgMusic.play().catch(() => {});
-         showHint();
-         updateMusicBtn();
-       });
-    } else {
-      updateMusicBtn();
+    let mutedFallback = false;
+    let hasSeekedToStart = false;
+
+    function seekToMusicStart() {
+      if (hasSeekedToStart) return;
+      if (!isFinite(bgMusic.duration) || bgMusic.duration <= MUSIC_START_SECONDS) return;
+      try {
+        bgMusic.currentTime = MUSIC_START_SECONDS;
+        hasSeekedToStart = true;
+      } catch (e) { /* ignore */ }
     }
-  }
 
-  function startExperience() {
-    document.body.classList.remove('locked');
-    splash.classList.add('hidden');
-    setTimeout(() => { if (splash && splash.parentNode) splash.remove(); }, 1000);
+    bgMusic.addEventListener('loadedmetadata', seekToMusicStart);
 
-    if (bgMusic.readyState >= 1) {
-      playWithSound();
-    } else {
-      let started = false;
-      const go = () => { if (!started) { started = true; playWithSound(); } };
-      bgMusic.addEventListener('loadedmetadata', go, { once: true });
-      setTimeout(go, 1500);
+    function updateMusicBtn() {
+      if (bgMusic.paused) {
+        musicBtn.textContent = '🎵'; musicBtn.title = 'Play music';
+      } else if (bgMusic.muted) {
+        musicBtn.textContent = '🔇'; musicBtn.title = 'Unmute music';
+      } else {
+        musicBtn.textContent = '⏸'; musicBtn.title = 'Pause music';
+      }
     }
-  }
 
-  const gestureEvents = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+    function showHint() { soundHint.classList.add('show'); }
+    function hideHint() { soundHint.classList.remove('show'); }
 
-  function onFirstGesture() {
-    if (mutedFallback) {
+    function playWithSound() {
+      seekToMusicStart();
       bgMusic.muted = false;
-      mutedFallback = false;
-      bgMusic.play().catch(() => {});
-      hideHint();
-      updateMusicBtn();
-      removeGestureListeners();
+      bgMusic.volume = 0.7;
+
+      const p = bgMusic.play();
+      if (p && p.then) {
+        p.then(() => { hideHint(); updateMusicBtn(); })
+          .catch(() => {
+            bgMusic.muted = true;
+            mutedFallback = true;
+            bgMusic.play().catch(() => { });
+            showHint();
+            updateMusicBtn();
+          });
+      } else {
+        updateMusicBtn();
+      }
     }
-  }
 
-  function addGestureListeners() {
-    gestureEvents.forEach(evt =>
-      window.addEventListener(evt, onFirstGesture, { passive: true })
-    );
-  }
+    function startExperience() {
+      document.body.classList.remove('locked');
+      splash.classList.add('hidden');
+      setTimeout(() => { if (splash && splash.parentNode) splash.remove(); }, 1000);
 
-  function removeGestureListeners() {
-    gestureEvents.forEach(evt =>
-      window.removeEventListener(evt, onFirstGesture, { passive: true })
-    );
-  }
-
-  addGestureListeners();
-
-  function toggleMusic() {
-    if (bgMusic.paused) {
-      bgMusic.muted = false;
-      mutedFallback = false;
-      bgMusic.play().catch(() => {});
-      hideHint();
-      removeGestureListeners();
-    } else if (bgMusic.muted) {
-      bgMusic.muted = false;
-      mutedFallback = false;
-      hideHint();
-    } else {
-      bgMusic.pause();
+      if (bgMusic.readyState >= 1) {
+        playWithSound();
+      } else {
+        let started = false;
+        const go = () => { if (!started) { started = true; playWithSound(); } };
+        bgMusic.addEventListener('loadedmetadata', go, { once: true });
+        setTimeout(go, 1500);
+      }
     }
-  }
 
-  bgMusic.addEventListener('play', updateMusicBtn);
-  bgMusic.addEventListener('pause', updateMusicBtn);
+    const gestureEvents = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
 
-  updateMusicBtn();
-</script>
+    function onFirstGesture() {
+      if (mutedFallback) {
+        bgMusic.muted = false;
+        mutedFallback = false;
+        bgMusic.play().catch(() => { });
+        hideHint();
+        updateMusicBtn();
+        removeGestureListeners();
+      }
+    }
+
+    function addGestureListeners() {
+      gestureEvents.forEach(evt =>
+        window.addEventListener(evt, onFirstGesture, { passive: true })
+      );
+    }
+
+    function removeGestureListeners() {
+      gestureEvents.forEach(evt =>
+        window.removeEventListener(evt, onFirstGesture, { passive: true })
+      );
+    }
+
+    addGestureListeners();
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.muted = false;
+        mutedFallback = false;
+        bgMusic.play().catch(() => { });
+        hideHint();
+        removeGestureListeners();
+      } else if (bgMusic.muted) {
+        bgMusic.muted = false;
+        mutedFallback = false;
+        hideHint();
+      } else {
+        bgMusic.pause();
+      }
+    }
+
+    bgMusic.addEventListener('play', updateMusicBtn);
+    bgMusic.addEventListener('pause', updateMusicBtn);
+
+    updateMusicBtn();
+  </script>
 
 </body>
+
 </html>
