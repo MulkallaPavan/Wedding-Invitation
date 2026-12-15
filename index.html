@@ -408,37 +408,80 @@
       color: #810141;
     }
 
-    /* SCHEDULE */
-    .schedule-container {
+    /* ================================================================
+       SCHEDULE — two cards side by side (Haldi | Wedding)
+       ================================================================ */
+    .schedule-split {
       display: flex;
-      justify-content: space-between;
       gap: 20px;
       margin-top: 25px;
       flex-wrap: wrap;
+      align-items: stretch;
     }
 
-    .schedule-box {
-      flex: 1;
-      min-width: 180px;
-      background: rgba(255, 255, 255, 0.4);
-      padding: 20px;
+    .schedule-card {
+      flex: 1 1 280px;
+      background: rgba(255, 255, 255, 0.45);
+      padding: 22px 20px;
       border-radius: 15px;
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(179, 0, 89, 0.14);
+      text-align: left;
       transition: 0.3s;
     }
 
-    .schedule-box:hover {
+    .schedule-card:hover {
       transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(179, 0, 89, 0.14);
     }
 
-    .schedule-box h3 {
+    .schedule-title {
       font-family: 'Playfair Display', serif;
+      color: #810141;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      text-align: center;
+      padding-bottom: 10px;
       margin-bottom: 8px;
+      border-bottom: 1px dashed rgba(179, 0, 89, 0.3);
     }
 
-    .schedule-box p {
-      font-size: 1.1rem;
+    .schedule-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 8px 2px;
+      border-bottom: 1px solid rgba(179, 0, 89, 0.08);
+    }
+
+    .schedule-row:last-child {
+      border-bottom: 0;
+    }
+
+    .schedule-label {
+      flex: 0 0 auto;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #b30059;
+    }
+
+    .schedule-value {
+      flex: 1 1 auto;
+      text-align: right;
+      font-size: 0.98rem;
       font-weight: 500;
+      color: #333;
+      line-height: 1.35;
+    }
+
+    .schedule-card .btn {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
     }
 
     /* GALLERY */
@@ -710,6 +753,24 @@
         font-size: 0.85rem;
       }
 
+      /* Schedule cards stack vertically on phones */
+      .schedule-card {
+        flex: 1 1 100%;
+        padding: 18px 15px;
+      }
+
+      .schedule-title {
+        font-size: 1.05rem;
+      }
+
+      .schedule-value {
+        font-size: 0.92rem;
+      }
+
+      .schedule-label {
+        font-size: 0.68rem;
+      }
+
       .music-btn,
       .scroll-down-btn {
         width: 50px;
@@ -787,8 +848,10 @@
       <ul class="nav-links">
         <li><a href="#invitation" class="nav-link">Invitation</a></li>
         <li><a href="#couple" class="nav-link">The Couple</a></li>
-        <li><a href="#schedule" class="nav-link">Schedule</a></li>
-        <li><a href="#venue" class="nav-link">Venue</a></li>
+        <li><a href="#schedule" class="nav-link">Schedules & Venues</a></li>
+        <!-- Venue now opens the wedding location maps directly -->
+        <!-- <li><a href="https://www.google.com/maps/dir/?api=1&destination=2F3F%2B675%2C%20Mandamarri%2C%20Telangana"
+            target="_blank" rel="noopener noreferrer" class="nav-link" data-section="venue">Venue</a></li> -->
       </ul>
     </div>
   </nav>
@@ -885,58 +948,89 @@
     </div>
   </div>
 
-  <!-- SCHEDULE -->
+  <!-- ================================================================
+       SCHEDULE — Haldi (left) | Wedding (right)
+       ================================================================ -->
   <div class="section" id="schedule">
     <div class="card">
-      <h2>Wedding Schedule</h2>
+      <h2>Schedules</h2>
 
-      <div class="schedule-container">
-        <div class="schedule-box">
-          <h3>Date</h3>
-          <p>December 18, 2026</p>
+      <div class="schedule-split">
+
+        <!-- 🌼 HALDI — LEFT -->
+        <div class="schedule-card">
+          <h3 class="schedule-title">🌼 Haldi Ceremony</h3>
+
+          <div class="schedule-row">
+            <span class="schedule-label">Date</span>
+            <span class="schedule-value">December 17, 2026</span>
+          </div>
+
+          <div class="schedule-row">
+            <span class="schedule-label">Day</span>
+            <span class="schedule-value">Thursday</span>
+          </div>
+
+          <!-- <div class="schedule-row">
+            <span class="schedule-label">Time</span>
+            <span class="schedule-value">12:00 PM</span>
+          </div> -->
+
+          <div class="schedule-row">
+            <span class="schedule-label">Venue</span>
+            <span class="schedule-value">At our Residence, Ramakrishnapur, Mancherial</span>
+          </div>
+
+          <a class="btn"
+             href="https://www.google.com/maps/dir/?api=1&destination=WFPF%2BX6R%2C%20Ramakrishnapur%2C%20Telangana"
+             target="_blank"
+             rel="noopener noreferrer">View Haldi Location</a>
         </div>
-        <div class="schedule-box">
-          <h3>Day</h3>
-          <p>Friday</p>
+
+        <!-- 💍 WEDDING — RIGHT -->
+        <div class="schedule-card">
+          <h3 class="schedule-title">💍 Wedding Ceremony</h3>
+
+          <div class="schedule-row">
+            <span class="schedule-label">Date</span>
+            <span class="schedule-value">December 18, 2026</span>
+          </div>
+
+          <div class="schedule-row">
+            <span class="schedule-label">Day</span>
+            <span class="schedule-value">Friday</span>
+          </div>
+
+          <div class="schedule-row">
+            <span class="schedule-label">Time</span>
+            <span class="schedule-value">10:30 AM</span>
+          </div>
+
+          <div class="schedule-row">
+            <span class="schedule-label">Venue</span>
+            <span class="schedule-value">Jyothirmai Church, KK2, Mandamarri, Mancherial</span>
+          </div>
+
+          <a class="btn"
+             href="https://www.google.com/maps/dir/?api=1&destination=2F3F%2B675%2C%20Mandamarri%2C%20Telangana"
+             target="_blank"
+             rel="noopener noreferrer">View Wedding Location</a>
         </div>
-        <div class="schedule-box">
-          <h3>Time</h3>
-          <p>10:30 AM</p>
-        </div>
+
       </div>
 
     </div>
   </div>
 
   <!-- VENUE -->
-  <div class="section" id="venue">
+  <!-- <div class="section" id="venue">
     <div class="card">
       <h2>Venue</h2>
-      <h5>Jyothirmaya Church, KK2, Mandamarri</h5>
-
-      <!--
-      ────────────────────────────────────────────────────────────────
-      PREVIOUS LOCATION (commented out — kept for reference)
-
-      <a class="btn"
-         href="https://www.google.com/maps/place/Mandamarri+Toll+Plaza/@19.002951,79.4737713,210a,75y,315.61h,90t/data=!3m7!1e1!3m5!1s3htJuEUG_mzaO_j-JpUw9w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3D3htJuEUG_mzaO_j-JpUw9w%26yaw%3D315.6106898830913!7i16384!8i8192!4m7!3m6!1s0x3a32b1278ce3be8d:0xbd4b758cec3d8d2f!8m2!3d19.0094321!4d79.4774583!10e5!16s%2Fg%2F11trlt7d3j?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
-         target="_blank">View Location</a>
-      ────────────────────────────────────────────────────────────────
-    -->
-
-      <!-- NEW LOCATION — opens Google Maps directions from the visitor's
-         current location straight to:
-         2F5G+PXV, NH 363, Godavarikhani City Highway, Andgulapet, Telangana 504231 -->
-      <!-- <a class="btn"
-       href="https://www.google.com/maps/dir/?api=1&destination=2F5G%2BPXV%2C%20NH%20363%2C%20Godavarikhani%20City%20Highway%2C%20Andgulapet%2C%20Telangana%20504231"
-       target="_blank"
-       rel="noopener noreferrer">View Location</a> -->
+      <h5>Jyothirmai Church, KK2, Mandamarri</h5>
       <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=2F3F%2B675%2C%20Mandamarri%2C%20Telangana"
         target="_blank" rel="noopener noreferrer">View Location</a>
-      <!-- <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=19.0030278,79.4732222" target="_blank"
-        rel="noopener noreferrer">View Location</a> -->
     </div>
-  </div>
+  </div> -->
 
   <footer>
     <h1>Your presence is our blessing</h1>
@@ -1026,12 +1120,26 @@
       return navbar ? navbar.offsetHeight : 0;
     }
 
+    /* Resolve the section id a nav link belongs to (data-section fallback
+       so external links like Venue still map to a section for active state) */
+    function navTargetId(link) {
+      const ds = link.getAttribute('data-section');
+      if (ds) return ds;
+      const href = link.getAttribute('href') || '';
+      return href.startsWith('#') ? href.slice(1) : '';
+    }
+
     let navClickLock = null;
     let navLockTimer = null;
 
     navLinks.forEach(link => {
       link.addEventListener('click', () => {
-        navClickLock = link.getAttribute('href').slice(1);
+        const href = link.getAttribute('href') || '';
+        /* Only in-page (#anchor) links take part in the click-lock;
+           external links (Venue → maps) just open normally. */
+        if (!href.startsWith('#')) return;
+
+        navClickLock = href.slice(1);
         navLinks.forEach(l => l.classList.toggle('active', l === link));
         clearTimeout(navLockTimer);
         navLockTimer = setTimeout(() => {
@@ -1065,10 +1173,7 @@
       }
 
       navLinks.forEach(link => {
-        link.classList.toggle(
-          'active',
-          link.getAttribute('href') === '#' + currentId
-        );
+        link.classList.toggle('active', navTargetId(link) === currentId);
       });
     }
 
